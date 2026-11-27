@@ -1,0 +1,33 @@
+{
+    "name": "hryvinskyi/magento2-free-gift-admin-ui",
+    "description": "Admin screens of the free gift modules: the cart price rule action \"Free gift for every X spent\" with its gift SKUs, and the settings of the spent amount, the cart progress bar goal and the gift line note.",
+    "type": "magento2-module",
+    "version": "1.0.0",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Volodymyr Hryvinskyi",
+            "email": "volodymyr@hryvinskyi.com"
+        }
+    ],
+    "require": {
+        "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0||~8.5.0",
+        "hryvinskyi/magento2-cart-progress-bar": "^1.0",
+        "hryvinskyi/magento2-free-gift": "^1.0",
+        "hryvinskyi/magento2-free-gift-api": "^1.0",
+        "magento/framework": "*",
+        "magento/module-backend": "*",
+        "magento/module-config": "*",
+        "magento/module-sales-rule": "*",
+        "magento/module-store": "*",
+        "magento/module-ui": "*"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Hryvinskyi\\FreeGiftAdminUi\\": ""
+        }
+    }
+}

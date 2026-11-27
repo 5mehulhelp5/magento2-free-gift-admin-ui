@@ -1,0 +1,114 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright (c) 2026. Volodymyr Hryvinskyi. All rights reserved.
+ * Author: Volodymyr Hryvinskyi <volodymyr@hryvinskyi.com>
+ * GitHub: https://github.com/hryvinskyi
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <section id="free_gift" translate="label" type="text" sortOrder="460"
+                 showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>Free Gift</label>
+            <tab>sales</tab>
+            <resource>Hryvinskyi_FreeGiftAdminUi::config</resource>
+            <group id="spent" translate="label" type="text" sortOrder="10"
+                   showInDefault="1" showInWebsite="1" showInStore="0">
+                <label>Spent Amount</label>
+                <field id="include_tax" translate="label comment" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Include Tax</label>
+                    <comment>Counts the items' prices with tax towards the amount spent.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="subtract_discount" translate="label comment" type="select" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="0">
+                    <label>Subtract Discounts</label>
+                    <comment>Takes the discounts given on the items off the amount spent.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+            </group>
+            <group id="bar" translate="label" type="text" sortOrder="20"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Goal in the Cart Progress Bar</label>
+                <field id="enabled" translate="label comment" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enabled</label>
+                    <comment>Offers the free gift as a goal of the cart progress bar. Where the bar shows, and whether it shows at all, is set under Cart Progress Bar.</comment>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="rule_id" translate="label comment" type="select" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Rule</label>
+                    <comment>The cart price rule with the action "Free gift for every X spent" whose goal the bar shows.</comment>
+                    <source_model>Hryvinskyi\FreeGiftAdminUi\Model\Config\Source\GiftRules</source_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="priority" translate="label comment" type="text" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1" canRestore="1">
+                    <label>Priority</label>
+                    <comment>Order among the goals of the cart progress bar: the bar shows the unreached goal with the lowest number first.</comment>
+                    <validate>validate-digits validate-zero-or-greater</validate>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="link_url" translate="label comment" type="text" sortOrder="40"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Link URL</label>
+                    <comment>Where a click on the bar leads: an address that starts with http:// or https://, or a path on this store that starts with /. Leave empty for a bar that is not a link.</comment>
+                    <backend_model>Hryvinskyi\FreeGiftAdminUi\Model\Config\Backend\LinkUrl</backend_model>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="label_initial" translate="label comment" type="textarea" sortOrder="50"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Initial Message</label>
+                    <comment>Shown while the cart has spent nothing. Placeholders: {{goal}} is the amount to spend, {{goal_left}} the amount still to spend.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="label_progress" translate="label comment" type="textarea" sortOrder="60"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Progress Message</label>
+                    <comment>Shown while the goal is not reached. Placeholders: {{goal}} is the amount to spend, {{goal_left}} the amount still to spend.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="label_achieved" translate="label comment" type="textarea" sortOrder="70"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Achieved Message</label>
+                    <comment>Shown once the goal is reached. Placeholders: {{goal}} is the amount to spend, {{goal_left}} the amount still to spend.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+                <field id="label_terms" translate="label comment" type="textarea" sortOrder="80"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Terms</label>
+                    <comment>Conditions of the offer, shown with the bar. Placeholders: {{goal}} is the amount to spend, {{goal_left}} the amount still to spend.</comment>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="cart" translate="label" type="text" sortOrder="30"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Gift Line</label>
+                <field id="gift_line_note" translate="label comment" type="text" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Gift Line Note</label>
+                    <comment>Shown under the name of a gift in the cart. Leave empty to show no note.</comment>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>
