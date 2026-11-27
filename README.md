@@ -14,12 +14,12 @@ The admin screens of the free gift modules: the action **Free gift for every X s
   | Maximum Qty Discount is Applied To | the most gifts; empty for no limit |
 
   Websites, customer groups, dates, coupon, **Conditions** and priority are the ones of every cart price rule; the rule's **Actions** conditions choose the lines that count towards the spent amount.
-- **Settings in one place.** **Stores › Configuration › Sales › Free Gift** holds how the spent amount is counted, the goal of the cart progress bar and the gift line note.
+- **Settings in one place.** **Stores › Configuration › Sales › Free Gift** holds whether a store view gives free gifts, how the spent amount is counted, the goal of the cart progress bar and the gift line note.
 
 ## Requirements
 
 - PHP 8.1 to 8.5.
-- `hryvinskyi/magento2-free-gift` ^1.0, `hryvinskyi/magento2-free-gift-api` ^1.0 and `hryvinskyi/magento2-cart-progress-bar` ^1.0 (its link policy checks **Link URL**).
+- `hryvinskyi/magento2-free-gift` ^1.1, `hryvinskyi/magento2-free-gift-api` ^1.0 and `hryvinskyi/magento2-cart-progress-bar` ^1.0 (its link policy checks **Link URL**).
 - The platform's Framework, SalesRule, Backend, Config, Store and Ui modules (what `composer.json` and `etc/module.xml` declare).
 
 ## Installation
@@ -34,6 +34,14 @@ bin/magento cache:flush
 ## Configuration
 
 **Stores › Configuration › Sales › Free Gift.** The section is allowed by the ACL resource `Hryvinskyi_FreeGiftAdminUi::config` (Free Gift).
+
+### General
+
+| Path | Label | Default | Scope |
+|---|---|---|---|
+| `free_gift/general/enabled` | Free Gifts | Yes | default, website, store view |
+
+Set to No for a store view whose carts must never get a free gift, for example one that marketplace orders are imported into: its carts hold no gift line and store no spent amount, and the cart progress bar offers no gift goal there. The gift rules themselves are per website and customer group, so this is the way to leave one store view of a website out.
 
 ### Spent Amount
 

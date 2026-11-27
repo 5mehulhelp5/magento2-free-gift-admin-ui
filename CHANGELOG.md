@@ -5,6 +5,15 @@ All notable changes to this project are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-11-27
+
+### Added
+- The setting **General › Free Gifts** under **Stores › Configuration › Sales › Free Gift**, per store view: set to No
+  for a store view whose carts must never get a free gift, such as one that marketplace orders are imported into.
+
+### Changed
+- Requires `hryvinskyi/magento2-free-gift` ^1.1, which reads the new setting.
+
 ## [1.0.0] - 2026-11-27
 
 ### Added
